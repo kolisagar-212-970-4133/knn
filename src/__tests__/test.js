@@ -125,3 +125,8 @@ describe('knn', () => {
     expect(ans).toStrictEqual([0]);
   });
 });
+
+it('requires one label per training point', () => {
+  expect(() => new KNN([[0], [1]], [0])).toThrow(/label/i);
+  expect(() => new KNN([[0]], [0, 1])).toThrow(/label/i);
+});

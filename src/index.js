@@ -20,6 +20,10 @@ export default class KNN {
       return;
     }
 
+    if (dataset.length !== labels.length) {
+      throw new RangeError('Each training point must have exactly one label');
+    }
+
     const classes = new Set(labels);
 
     const { distance = euclideanDistance, k = classes.size + 1 } = options;
